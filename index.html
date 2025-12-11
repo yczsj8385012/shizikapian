@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童创建有趣的识字学习材料</p>
+        </header>
+
+        <!-- API密钥设置区域 -->
+        <section class="api-key-section" id="apiKeySection">
+            <h2>API设置</h2>
+            <div class="input-group">
+                <label for="apiKey">Nano Banana Pro API Key:</label>
+                <input type="password" id="apiKey" placeholder="请输入您的API密钥">
+                <button class="btn btn-primary" id="saveApiKey">保存密钥</button>
+                <span class="status-indicator" id="apiKeyStatus"></span>
+            </div>
+        </section>
+
+        <!-- 输入表单区域 -->
+        <section class="input-section">
+            <h2>创建识字小报</h2>
+            <form id="generateForm">
+                <div class="input-group">
+                    <label for="theme">主题/场景:</label>
+                    <input type="text" id="theme" placeholder="例如：超市、医院、公园" required>
+                    <small>请输入这期儿童识字小报的主题场景</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="title">小报标题:</label>
+                    <input type="text" id="title" placeholder="例如：《走进超市》《快乐医院》" required>
+                    <small>请输入小报的大标题</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="aspectRatio">画面比例:</label>
+                    <select id="aspectRatio">
+                        <option value="3:4">竖版 A4 (3:4)</option>
+                        <option value="4:3">横版 (4:3)</option>
+                        <option value="1:1">正方形 (1:1)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="language">语言模式:</label>
+                    <select id="language">
+                        <option value="both">中英双语</option>
+                        <option value="cn">仅中文</option>
+                        <option value="en">仅英文</option>
+                    </select>
+                    <small>选择识字标签的语言显示方式</small>
+                </div>
+
+                <button type="submit" class="btn btn-large btn-primary" id="generateBtn">
+                    生成识字小报
+                </button>
+            </form>
+        </section>
+
+        <!-- 加载状态区域 -->
+        <section class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <h3>正在生成识字小报...</h3>
+                <p class="loading-status" id="loadingStatus">初始化任务...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果展示区域 -->
+        <section class="result-section" id="resultSection" style="display: none;">
+            <h2>生成结果</h2>
+            <div class="result-container">
+                <div class="image-container">
+                    <img id="resultImage" alt="生成的识字小报">
+                    <div class="image-actions">
+                        <button class="btn btn-secondary" id="downloadBtn">
+                            下载图片
+                        </button>
+                        <button class="btn btn-secondary" id="newGenerateBtn">
+                            生成新的小报
+                        </button>
+                    </div>
+                </div>
+                <div class="prompt-preview">
+                    <h3>使用的提示词预览</h3>
+                    <pre id="promptPreview"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 错误提示区域 -->
+        <div class="error-toast" id="errorToast" style="display: none;">
+            <span class="error-message" id="errorMessage"></span>
+            <button class="close-btn" id="closeError">&times;</button>
+        </div>
+    </div>
+
+    <!-- JavaScript模块 -->
+    <script src="js/storage.js"></script>
+    <script src="js/prompt-generator.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
